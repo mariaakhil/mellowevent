@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mellow Outlook Events | Where Ideas Become Experiences</title>
+  <meta name="description" content="Mellow Outlook Events designs corporate events, product launches, MICE, brand activations, exhibitions and weddings across South India.">
+  <meta name="theme-color" content="#0e0d0e">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600;700&family=Manrope:wght@400;500;600&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/services.css">
+  <link rel="stylesheet" href="css/gallery.css">
+  <link rel="stylesheet" href="css/blog.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/navbar.js" defer></script>
+  <script src="js/hero.js" defer></script>
+  <script src="js/about.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header" id="header">
+
+    <div class="topline">
+      <div class="topline__inner">
+        <p>Designing Experiences. Building Connections. Creating Lasting Memories.</p>
+        <p class="topline__place">Across South India</p>
+      </div>
+    </div>
+
+    <div class="bar">
+      <div class="bar__inner">
+
+        <a class="logo" href="index.html" aria-label="Mellow Outlook Events - home">
+          <img src="images/logo.png" alt="Mellow Outlook Events" width="600" height="256">
+        </a>
+
+        <nav class="menu" id="menu" aria-label="Main">
+          <ul class="menu__side menu__side--left">
+            <li style="--i:1"><a class="link is-active" href="#home" aria-current="page"><span data-text="Home">Home</span></a></li>
+            <li style="--i:2"><a class="link" href="about.html" data-section="about"><span data-text="About Us">About Us</span></a></li>
+            <li class="has-sub" id="has-sub" style="--i:3">
+              <a class="link" href="services.html" data-section="services"><span data-text="Services">Services</span></a>
+              <button class="sub-toggle" id="sub-toggle" aria-expanded="false" aria-controls="sub" aria-label="Show services"><i aria-hidden="true"></i></button>
+
+              <div class="sub" id="sub">
+                <div class="sub__panel">
+                  <ol class="sub__grid">
+                    <li><a href="services.html#corporate-events"><b>Corporate Events</b><span>Conferences, annual days, awards</span></a></li>
+                    <li><a href="services.html#product-launches"><b>Product Launches</b><span>Concept, stage and production</span></a></li>
+                    <li><a href="services.html#brand-activations"><b>Brand Activations &amp; BTL</b><span>Roadshows and mall activations</span></a></li>
+                    <li><a href="services.html#mice-events"><b>MICE Events</b><span>Meetings, incentives, conferences</span></a></li>
+                    <li><a href="services.html#exhibitions"><b>Exhibitions &amp; Stalls</b><span>Design, fabrication, installation</span></a></li>
+                    <li><a href="services.html#employee-engagement"><b>Employee Engagement</b><span>Recognition and team building</span></a></li>
+                    <li><a href="services.html#special-events"><b>Special Events</b><span>Fashion, sports, CSR, culture</span></a></li>
+                    <li><a href="services.html#weddings"><b>Weddings &amp; Celebrations</b><span>Personal, elegant, memorable</span></a></li>
+                  </ol>
+                </div>
+              </div>
+            </li>
+          </ul>
+
+          <ul class="menu__side menu__side--right">
+            <li style="--i:4"><a class="link" href="gallery.html" data-section="gallery"><span data-text="Gallery">Gallery</span></a></li>
+            <li style="--i:5"><a class="link" href="blog.html" data-section="blog"><span data-text="Blog">Blog</span></a></li>
+            <li style="--i:6"><a class="link link--cta" href="contact.html" data-section="contact"><span data-text="Contact Us">Contact Us</span></a></li>
+          </ul>
+        </nav>
+
+        <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+      <span class="bar__progress" aria-hidden="true"></span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+
+      <!-- stage lights and confetti -->
+      <div class="stage" aria-hidden="true">
+        <span class="beam beam--1"></span><span class="beam beam--2"></span><span class="beam beam--3"></span>
+        <canvas id="confetti"></canvas>
+      </div>
+
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="kicker">Experience designers &middot; South India</p>
+          <h1 class="headline" id="hero-title">
+            <span class="headline__thin">Where Ideas</span>
+            <span class="headline__gold">Become</span>
+            <span class="headline__slab">Experiences</span>
+          </h1>
+          <p class="hero__lead">We are more than event managers. We are experience designers, transforming visions into immersive moments that captivate audiences and leave lasting impressions.</p>
+          <div class="hero__actions">
+            <a class="button button--yellow" href="contact.html">Start a Conversation <i aria-hidden="true">&rarr;</i></a>
+            <a class="button button--ghost" href="#services">Explore Services</a>
+          </div>
+        </div>
+
+        <div class="show" id="show" role="region" aria-roledescription="carousel" aria-label="Experiences we create">
+          <div class="show__frame">
+            <figure class="slide is-on">
+              <img src="images/events/conclave-group.jpg" alt="Delegates gathered on stage at the Trailblazers annual sales conclave" fetchpriority="high">
+              <figcaption><b>Corporate Events</b><span>Conferences, annual days, award functions</span></figcaption>
+            </figure>
+            <figure class="slide">
+              <img src="images/events/launch-audience.jpg" alt="Large audience watching a launch presentation inside an event tent">
+              <figcaption><b>Product Launches</b><span>Because every great product deserves an unforgettable debut</span></figcaption>
+            </figure>
+            <figure class="slide">
+              <img src="images/events/roadshow-drummers.jpg" alt="Drummers performing outside a new restaurant on a red carpet">
+              <figcaption><b>Brand Activations</b><span>Turning audiences into loyal advocates</span></figcaption>
+            </figure>
+            <figure class="slide">
+              <img src="images/events/wedding-mandap.jpg" alt="Waterside wedding mandap decorated with hanging flowers">
+              <figcaption><b>Weddings</b><span>Celebrating life's most cherished moments</span></figcaption>
+            </figure>
+          </div>
+          <div class="show__nav">
+            <button class="tab is-on" aria-current="true"><span>Corporate</span><i></i></button>
+            <button class="tab"><span>Launches</span><i></i></button>
+            <button class="tab"><span>Brands</span><i></i></button>
+            <button class="tab"><span>Weddings</span><i></i></button>
+            <button class="pause" id="pause" aria-pressed="false" aria-label="Pause slideshow"></button>
+          </div>
+        </div>
+
+        <dl class="facts">
+          <div><dd data-count="1000">1,000+</dd><dt>Experiences delivered</dt></div>
+          <div><dd data-count="35">35+</dd><dt>Years of collective expertise</dt></div>
+          <div><dd data-count="25">25+</dd><dt>Corporate clients served</dt></div>
+          <div><dd data-count="4000">4,000+</dd><dt>Guests at a single experience</dt></div>
+        </dl>
+      </div>
+
+      <div class="ribbon" aria-label="Our experiences">
+        <div class="ribbon__track">
+          <ul><li>Corporate Events</li><li>Product Launches</li><li>Employee Engagement</li><li>MICE Events</li><li>Brand Activations</li><li>Marketing &amp; BTL Campaigns</li><li>Roadshows</li><li>Exhibitions &amp; Stalls</li><li>Fashion Shows</li><li>Special Events</li><li>Weddings</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT (short introduction; full text is on about.html) ========== -->
+    <section class="who intro" id="about" aria-labelledby="who-title">
+      <div class="who__inner">
+
+        <div class="who__media rise">
+          <img class="who__photo who__photo--main" src="images/events/trailblazers-stage.jpg" alt="Conclave stage with beams of light and LED screens" loading="lazy">
+          <img class="who__photo who__photo--small" src="images/events/lamp-lighting.jpg" alt="Dignitaries lighting a ceremonial lamp at a conference" loading="lazy">
+          <div class="seal" aria-hidden="true">
+            <svg viewBox="0 0 140 140">
+              <defs><path id="ring" d="M70 70m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/></defs>
+              <text><textPath href="#ring" textLength="322">Designing Experiences &#8226; Creating Memories &#8226;</textPath></text>
+            </svg>
+            <b>35+<small>years</small></b>
+          </div>
+        </div>
+
+        <div class="who__copy">
+          <p class="label rise">Who we are</p>
+          <h2 class="heading rise" id="who-title">Designing Experiences <em>that stay with you</em></h2>
+          <p class="statement" id="statement">Great experiences are imagined with creativity, shaped by strategy, and brought to life through flawless execution.</p>
+          <ul class="points">
+            <li class="rise"><b>Thoughtfully <em>Designed</em></b><span>Built around your story and audience</span></li>
+            <li class="rise"><b>Creatively <em>Curated</em></b><span>Concept, styling and production</span></li>
+            <li class="rise"><b>Meticulously <em>Executed</em></b><span>Every stage managed with precision</span></li>
+            <li class="rise"><b>Built on <em>Trust</em></b><span>Professional, transparent, reliable</span></li>
+          </ul>
+          <a class="button button--black rise" href="about.html">More About Us <i aria-hidden="true">&rarr;</i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SERVICES (overview; full details are on services.html) ========== -->
+    <section class="serve" id="services" aria-labelledby="serve-title">
+      <div class="serve__inner">
+        <header class="serve__head">
+          <div class="rise">
+            <p class="label label--light">Our services</p>
+            <h2 class="heading heading--light" id="serve-title">Experiences <em>we create</em></h2>
+          </div>
+          <div class="serve__intro rise">
+            <p>Every celebration tells a different story, and every client has a unique vision.</p>
+            <a class="button button--yellow" href="services.html">View All Services <i aria-hidden="true">&rarr;</i></a>
+          </div>
+        </header>
+        <ul class="tiles">
+          <li class="tile rise">
+            <a href="services.html#corporate-events">
+              <img src="images/events/thumbs/conclave-group.jpg" alt="" loading="lazy">
+              <span class="tile__num">01</span>
+              <span class="tile__text"><b>Corporate Events</b><small>Conferences, annual days and awards</small></span>
+              <span class="tile__go" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="tile rise">
+            <a href="services.html#product-launches">
+              <img src="images/events/thumbs/launch-audience.jpg" alt="" loading="lazy">
+              <span class="tile__num">02</span>
+              <span class="tile__text"><b>Product Launches</b><small>Launches that make an unforgettable debut</small></span>
+              <span class="tile__go" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="tile rise">
+            <a href="services.html#brand-activations">
+              <img src="images/events/thumbs/roadshow-drummers.jpg" alt="" loading="lazy">
+              <span class="tile__num">03</span>
+              <span class="tile__text"><b>Brand Activations &amp; BTL</b><small>Roadshows, mall and showroom campaigns</small></span>
+              <span class="tile__go" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="tile rise">
+            <a href="services.html#mice-events">
+              <img src="images/events/thumbs/delegate-conference.jpg" alt="" loading="lazy">
+              <span class="tile__num">04</span>
+              <span class="tile__text"><b>MICE Events</b><small>Meetings, incentives, conferences, exhibitions</small></span>
+              <span class="tile__go" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="tile rise">
+            <a href="services.html#exhibitions">
+              <img src="images/events/thumbs/exhibition-stall.jpg" alt="" loading="lazy">
+              <span class="tile__num">05</span>
+              <span class="tile__text"><b>Exhibitions &amp; Stalls</b><small>Customised spaces that speak for your brand</small></span>
+              <span class="tile__go" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="tile rise">
+            <a href="services.html#employee-engagement">
+              <img src="images/events/thumbs/team-building.jpg" alt="" loading="lazy">
+              <span class="tile__num">06</span>
+              <span class="tile__text"><b>Employee Engagement</b><small>Recognition, celebrations and team building</small></span>
+              <span class="tile__go" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="tile rise">
+            <a href="services.html#special-events">
+              <img src="images/events/thumbs/dance-performance.jpg" alt="" loading="lazy">
+              <span class="tile__num">07</span>
+              <span class="tile__text"><b>Special Events</b><small>Fashion, sports, CSR and cultural shows</small></span>
+              <span class="tile__go" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li class="tile rise">
+            <a href="services.html#weddings">
+              <img src="images/events/thumbs/wedding-mandap.jpg" alt="" loading="lazy">
+              <span class="tile__num">08</span>
+              <span class="tile__text"><b>Weddings &amp; Celebrations</b><small>Personal moments planned with elegance</small></span>
+              <span class="tile__go" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== WHY CHOOSE US ========== -->
+    <section class="why" id="why" aria-labelledby="why-title">
+      <div class="wrap why__grid">
+        <div class="why__intro rise">
+          <p class="label">Why choose us</p>
+          <h2 class="heading" id="why-title">Why <em>Mellow Outlook Events?</em></h2>
+          <p>At Mellow Outlook Events, we understand that every organisation has unique goals and every event deserves a personalised approach. Our team combines creative thinking, strategic planning, and seamless execution to deliver corporate experiences that engage audiences, strengthen relationships, and leave lasting impressions.</p>
+          <a class="button button--black" href="about.html">Know Us Better <i aria-hidden="true">&rarr;</i></a>
+        </div>
+        <ul class="why__list">
+          <li class="why__card rise"><span aria-hidden="true">01</span><h3>A personal <em>approach</em></h3><p>We don't believe in one-size-fits-all solutions. Every celebration, conference, product launch, exhibition, and brand activation is thoughtfully designed around our client's vision, objectives, and audience.</p></li>
+          <li class="why__card rise"><span aria-hidden="true">02</span><h3>End-to-end <em>solutions</em></h3><p>We offer comprehensive end-to-end experience solutions, managing every stage of the journey—from concept development and creative strategy to venue selection, production, logistics, guest management, technical support, and on-site coordination.</p></li>
+          <li class="why__card rise"><span aria-hidden="true">03</span><h3>Proven <em>expertise</em></h3><p>35+ years of collective industry expertise, 1000+ experiences delivered and 25+ corporate clients served.</p></li>
+          <li class="why__card rise"><span aria-hidden="true">04</span><h3>Flawless <em>execution</em></h3><p>Our experienced team manages every stage of the journey with precision, ensuring that every detail comes together seamlessly on the day that matters most.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== OUR WORK (preview) ========== -->
+    <section class="jobs" id="work" aria-labelledby="jobs-title">
+      <div class="wrap">
+        <header class="split rise">
+          <div><p class="label label--light">Our work</p><h2 class="heading heading--light" id="jobs-title">Every experience <em>has a story</em></h2></div>
+          <a class="button button--yellow" href="work.html">View Our Work <i aria-hidden="true">&rarr;</i></a>
+        </header>
+        <ul class="jobs__list">
+          <li class="job rise job--photo"><a href="work.html#federal-bank"><img src="images/events/thumbs/conclave-group.jpg" alt="" loading="lazy">
+            <span class="job__fig">300+ employees &middot; 2 days</span><b>Federal Bank</b><em>Annual Retail Sales Conclave</em><span class="job__go">View story &rarr;</span></a></li>
+          <li class="job rise"><a href="work.html#crompton">
+            <span class="job__fig">Onam season &middot; multiple locations</span><b>Crompton</b><em>Product Launch Experience</em><span class="job__go">View story &rarr;</span></a></li>
+          <li class="job rise"><a href="work.html#asian-paints">
+            <span class="job__fig">100+ managers &middot; Ramada, Alleppey</span><b>Asian Paints</b><em>Divisional Meet</em><span class="job__go">View story &rarr;</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== BY THE NUMBERS + TRUSTED BRANDS ========== -->
+    <section class="trust" aria-labelledby="trust-title">
+      <div class="wrap">
+        <header class="center rise"><p class="label label--ink">Our impact</p><h2 class="heading" id="trust-title">By the <em>numbers</em></h2></header>
+        <dl class="numbers rise"><div><dt>Experiences Successfully Delivered</dt><dd>1000+</dd></div><div><dt>Years of Collective Industry Expertise</dt><dd>35+</dd></div><div><dt>Corporate Clients Served</dt><dd>25+</dd></div><div><dt>Guests Managed at a Single Experience</dt><dd>4,000+</dd></div></dl>
+        <p class="trust__across rise">Across South India. Delivering Exceptional Experiences with Passion and Precision.</p>
+        <div class="brands rise">
+          <h3>Trusted by leading brands</h3>
+          <p>Over the years, we have had the privilege of collaborating with respected organisations across diverse industries, delivering experiences that strengthen brands, engage audiences, and create meaningful connections.</p>
+          <ul><li>Federal Bank</li><li>Crompton</li><li>Asian Paints</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== GALLERY (preview; full set is on gallery.html) ========== -->
+    <section class="peek" id="gallery" aria-labelledby="peek-title">
+      <header class="peek__head">
+        <div class="rise">
+          <p class="label label--ink">Gallery</p>
+          <h2 class="heading" id="peek-title">Moments <em>we've brought to life</em></h2>
+        </div>
+        <div class="peek__intro rise">
+          <p>Every photograph tells the story of an idea transformed into an unforgettable experience.</p>
+          <a class="button button--black" href="gallery.html">View Full Gallery <i aria-hidden="true">&rarr;</i></a>
+        </div>
+      </header>
+
+      <div class="reels" id="reels">
+        <div class="reel">
+          <ul class="reel__track">
+            <li><a class="frame" href="gallery.html"><img src="images/events/thumbs/conclave-group.jpg" alt="Delegates gathered on stage at the Trailblazers annual sales conclave" loading="lazy"><span>Sales Conclave</span></a></li>
+            <li><a class="frame" href="gallery.html"><img src="images/events/thumbs/roadshow-drummers.jpg" alt="Drummers performing outside a new restaurant on a red carpet" loading="lazy"><span>Brand Activation</span></a></li>
+            <li><a class="frame" href="gallery.html"><img src="images/events/thumbs/wedding-mandap.jpg" alt="Waterside wedding mandap decorated with hanging flowers" loading="lazy"><span>Wedding Mandap</span></a></li>
+            <li><a class="frame" href="gallery.html"><img src="images/events/thumbs/launch-stage.jpg" alt="Launch stage with wide LED screens and floral edging" loading="lazy"><span>Launch Stage</span></a></li>
+            <li><a class="frame" href="gallery.html"><img src="images/events/thumbs/dance-performance.jpg" alt="Dancers in red costumes with giant masks on a lit stage" loading="lazy"><span>Stage Performance</span></a></li>
+            <li><a class="frame" href="gallery.html"><img src="images/events/thumbs/exhibition-stall.jpg" alt="Custom red and white exhibition stall for Mindray" loading="lazy"><span>Exhibition Stall</span></a></li>
+            <li><a class="frame" href="gallery.html"><img src="images/events/thumbs/panel-discussion.jpg" alt="Speakers seated on stage at the Trailblazers conclave" loading="lazy"><span>Panel Discussion</span></a></li>
+            <li><a class="frame" href="gallery.html"><img src="images/events/thumbs/floral-backdrop.jpg" alt="Wooden bench beneath strings of flowers beside the water" loading="lazy"><span>Floral Backdrop</span></a></li>
+          </ul>
+        </div>
+        <div class="reel reel--back">
+          <ul class="reel__track">
+            <li><a class="frame" href="gallery.html"><img src="images/events/thumbs/fire-act.jpg" alt="Performers with flaming props at night" loading="lazy"><span>Live Entertainment</span></a></li>
+            <li><a class="frame" href="gallery.html"><img src="images/events/thumbs/registration-branding.jpg" alt="Branded registration counter for the IND NR Connect gathering" loading="lazy"><span>Event Branding</span></a></li>
+            <li><a class="frame" href="gallery.html"><img src="images/events/thumbs/team-building.jpg" alt="Participants playing tug of war on a lawn" loading="lazy"><span>Team Building</span></a></li>
+            <li><a class="frame" href="gallery.html"><img src="images/events/thumbs/wedding-aisle.jpg" alt="Outdoor wedding seating with a red carpet aisle and draped canopy" loading="lazy"><span>Venue Styling</span></a></li>
+            <li><a class="frame" href="gallery.html"><img src="images/events/thumbs/ribbon-cutting.jpg" alt="Guests cutting a ribbon at an inauguration" loading="lazy"><span>Inauguration</span></a></li>
+            <li><a class="frame" href="gallery.html"><img src="images/events/thumbs/troupe-show.jpg" alt="Dance troupe posing on a purple lit stage" loading="lazy"><span>Annual Gathering</span></a></li>
+            <li><a class="frame" href="gallery.html"><img src="images/events/thumbs/delegate-conference.jpg" alt="Hall full of delegates working on laptops" loading="lazy"><span>MICE Event</span></a></li>
+            <li><a class="frame" href="gallery.html"><img src="images/events/thumbs/temple-stage.jpg" alt="Ornate traditional stage with floral pillars" loading="lazy"><span>Traditional Decor</span></a></li>
+          </ul>
+        </div>
+        <button class="reels__pause" id="reels-pause" aria-pressed="false">Pause photos</button>
+      </div>
+    </section>
+
+    <!-- ========== BLOG (preview; full articles have their own pages) ========== -->
+    <section class="journal" id="blog" aria-labelledby="journal-title">
+      <div class="journal__inner">
+        <header class="journal__head">
+          <div class="rise">
+            <p class="label">Blog</p>
+            <h2 class="heading" id="journal-title">Stories <em>&amp; insights</em></h2>
+          </div>
+          <a class="button button--black rise" href="blog.html">View All Articles <i aria-hidden="true">&rarr;</i></a>
+        </header>
+        <div class="stories">
+        <article class="story rise">
+          <a class="story__media" href="blog-unforgettable-experiences.html" tabindex="-1" aria-hidden="true"><img src="images/events/stage-celestia.jpg" alt="" loading="lazy"><span>01</span></a>
+          <div class="story__body">
+            <p class="story__meta"><b>Event design</b> 3 min read</p>
+            <h3><a href="blog-unforgettable-experiences.html">The Art of Creating Unforgettable Experiences: Why Great Events Are More Than Just Celebrations</a></h3>
+            <p>Every successful event begins long before the lights come on, the guests arrive, or the first photograph is taken.</p>
+            <span class="story__more" aria-hidden="true">Read article &rarr;</span>
+          </div>
+        </article>
+        <article class="story rise">
+          <a class="story__media" href="blog-corporate-event-planning.html" tabindex="-1" aria-hidden="true"><img src="images/events/delegate-conference.jpg" alt="" loading="lazy"><span>02</span></a>
+          <div class="story__body">
+            <p class="story__meta"><b>Corporate planning</b> 1 min read</p>
+            <h3><a href="blog-corporate-event-planning.html">Planning a Corporate Event That Leaves an Impact</a></h3>
+            <p>A successful corporate event is not measured only by attendance—it is measured by the connections it creates and the impact it leaves.</p>
+            <span class="story__more" aria-hidden="true">Read article &rarr;</span>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT (preview) ========== -->
+    <section class="talk" id="contact" aria-labelledby="talk-title">
+      <div class="wrap">
+        <div class="talk__main rise">
+          <p class="label label--ink">Contact us</p>
+          <h2 class="heading" id="talk-title">Let's create something <em>extraordinary</em></h2>
+          <p>Every remarkable experience begins with a conversation.</p>
+          <p>Whether you're planning a corporate gathering, unveiling a new product, celebrating a milestone, or bringing people together for an unforgettable occasion, we're here to transform your vision into reality.</p>
+          <p>Let's create an experience your guests will remember long after the lights go down.</p>
+          <a class="button button--black" href="contact.html">Start a Conversation <i aria-hidden="true">&rarr;</i></a>
+        </div>
+        <blockquote class="talk__quote rise">
+          <p>Every Experience Begins with a Vision. <em>Every Success Begins with Mellow.</em></p>
+          <small>At Mellow Outlook Events, we don't simply organise occasions—we design experiences that inspire people, strengthen brands, and create lasting memories. Whatever your vision, our team is committed to transforming it into an experience that is seamless, meaningful, and truly unforgettable.</small>
+        </blockquote>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot__tag">Designing Experiences. <em>Building Connections.</em> Creating Lasting Memories.</p>
+    <div class="foot__inner">
+      <div class="foot__brand">
+        <a class="foot__logo" href="index.html"><img src="images/logo.png" alt="Mellow Outlook Events" width="600" height="256" loading="lazy"></a>
+        <p>At Mellow Outlook Events, we believe every occasion deserves to be extraordinary. Through creativity, precision, and flawless execution, we transform ideas into experiences that leave a lasting impression.</p>
+      </div>
+      <nav aria-label="Quick links"><h2>Quick Links</h2><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="services.html">Experiences We Create</a></li><li><a href="work.html">Our Work</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="blog.html">Stories &amp; Insights</a></li><li><a href="contact.html">Contact Us</a></li></ul></nav>
+      <nav aria-label="Experiences"><h2>Experiences</h2><ul><li><a href="services.html#corporate-events">Corporate Events</a></li><li><a href="services.html#product-launches">Product Launches</a></li><li><a href="services.html#brand-activations">Brand Activations</a></li><li><a href="services.html#mice-events">MICE Events</a></li><li><a href="services.html#employee-engagement">Employee Engagement</a></li><li><a href="services.html#weddings">Weddings</a></li></ul></nav>
+      <div class="foot__talk"><h2>Let's Talk</h2><p>Every memorable experience begins with a conversation.</p><a class="button button--yellow" href="contact.html">Contact Us <i aria-hidden="true">&rarr;</i></a></div>
+    </div>
+    <div class="foot__base"><p>&copy; 2026 Mellow Outlook Events</p><p>Across South India</p><a href="#header">Back to top &uarr;</a></div>
+  </footer>
+
+</body>
+</html>

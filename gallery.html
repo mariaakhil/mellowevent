@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery | Mellow Outlook Events</title>
+  <meta name="description" content="Photographs of corporate events, product launches, exhibitions, live shows and weddings from Mellow Outlook Events.">
+  <meta name="theme-color" content="#0e0d0e">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600;700&family=Manrope:wght@400;500;600&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/gallery.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/navbar.js" defer></script>
+  <script src="js/about.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header" id="header">
+
+    <div class="topline">
+      <div class="topline__inner">
+        <p>Designing Experiences. Building Connections. Creating Lasting Memories.</p>
+        <p class="topline__place">Across South India</p>
+      </div>
+    </div>
+
+    <div class="bar">
+      <div class="bar__inner">
+
+        <a class="logo" href="index.html" aria-label="Mellow Outlook Events - home">
+          <img src="images/logo.png" alt="Mellow Outlook Events" width="600" height="256">
+        </a>
+
+        <nav class="menu" id="menu" aria-label="Main">
+          <ul class="menu__side menu__side--left">
+            <li style="--i:1"><a class="link" href="index.html"><span data-text="Home">Home</span></a></li>
+            <li style="--i:2"><a class="link" href="about.html"><span data-text="About Us">About Us</span></a></li>
+            <li class="has-sub" id="has-sub" style="--i:3">
+              <a class="link" href="services.html"><span data-text="Services">Services</span></a>
+              <button class="sub-toggle" id="sub-toggle" aria-expanded="false" aria-controls="sub" aria-label="Show services"><i aria-hidden="true"></i></button>
+
+              <div class="sub" id="sub">
+                <div class="sub__panel">
+                  <ol class="sub__grid">
+                    <li><a href="services.html#corporate-events"><b>Corporate Events</b><span>Conferences, annual days, awards</span></a></li>
+                    <li><a href="services.html#product-launches"><b>Product Launches</b><span>Concept, stage and production</span></a></li>
+                    <li><a href="services.html#brand-activations"><b>Brand Activations &amp; BTL</b><span>Roadshows and mall activations</span></a></li>
+                    <li><a href="services.html#mice-events"><b>MICE Events</b><span>Meetings, incentives, conferences</span></a></li>
+                    <li><a href="services.html#exhibitions"><b>Exhibitions &amp; Stalls</b><span>Design, fabrication, installation</span></a></li>
+                    <li><a href="services.html#employee-engagement"><b>Employee Engagement</b><span>Recognition and team building</span></a></li>
+                    <li><a href="services.html#special-events"><b>Special Events</b><span>Fashion, sports, CSR, culture</span></a></li>
+                    <li><a href="services.html#weddings"><b>Weddings &amp; Celebrations</b><span>Personal, elegant, memorable</span></a></li>
+                  </ol>
+                </div>
+              </div>
+            </li>
+          </ul>
+
+          <ul class="menu__side menu__side--right">
+            <li style="--i:4"><a class="link is-active" href="gallery.html" aria-current="page"><span data-text="Gallery">Gallery</span></a></li>
+            <li style="--i:5"><a class="link" href="blog.html"><span data-text="Blog">Blog</span></a></li>
+            <li style="--i:6"><a class="link link--cta" href="contact.html"><span data-text="Contact Us">Contact Us</span></a></li>
+          </ul>
+        </nav>
+
+        <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+      <span class="bar__progress" aria-hidden="true"></span>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="banner" aria-labelledby="page-title">
+      <p class="label label--light">Our gallery</p>
+      <h1 class="heading heading--light" id="page-title">Moments <em>we've brought to life</em></h1>
+      <p class="banner__text">From corporate conferences and product launches to weddings, exhibitions, brand activations, and special celebrations, our gallery showcases the creativity, passion, and precision that define every project we undertake.</p>
+    </section>
+
+    <section class="wall" aria-label="Photographs">
+      <div class="wall__inner">
+        <div class="filters" role="group" aria-label="Filter photographs">
+          <button class="filter is-on" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" data-filter="corporate" aria-pressed="false">Corporate</button>
+          <button class="filter" data-filter="launch" aria-pressed="false">Launches &amp; Exhibitions</button>
+          <button class="filter" data-filter="brand" aria-pressed="false">Brand Activations</button>
+          <button class="filter" data-filter="live" aria-pressed="false">Live &amp; Special</button>
+          <button class="filter" data-filter="wedding" aria-pressed="false">Weddings</button>
+        </div>
+        <ul class="shots" id="shots">
+        <li class="shot" data-cat="corporate"><button><img src="images/events/thumbs/conclave-group.jpg" data-full="images/events/conclave-group.jpg" alt="Delegates gathered on stage at the Trailblazers annual sales conclave" width="800" height="533" loading="lazy"><span>Sales Conclave</span></button></li>
+        <li class="shot" data-cat="wedding"><button><img src="images/events/thumbs/wedding-mandap.jpg" data-full="images/events/wedding-mandap.jpg" alt="Waterside wedding mandap decorated with hanging flowers" width="800" height="600" loading="lazy"><span>Wedding Mandap</span></button></li>
+        <li class="shot" data-cat="launch"><button><img src="images/events/thumbs/launch-audience.jpg" data-full="images/events/launch-audience.jpg" alt="Large audience watching a launch presentation inside an event tent" width="800" height="533" loading="lazy"><span>Launch Event</span></button></li>
+        <li class="shot" data-cat="live"><button><img src="images/events/thumbs/dance-performance.jpg" data-full="images/events/dance-performance.jpg" alt="Dancers in red costumes with giant masks on a lit stage" width="800" height="533" loading="lazy"><span>Stage Performance</span></button></li>
+        <li class="shot" data-cat="brand"><button><img src="images/events/thumbs/registration-branding.jpg" data-full="images/events/registration-branding.jpg" alt="Branded registration counter for the IND NR Connect gathering" width="800" height="533" loading="lazy"><span>Event Branding</span></button></li>
+        <li class="shot" data-cat="corporate"><button><img src="images/events/thumbs/team-building.jpg" data-full="images/events/team-building.jpg" alt="Participants playing tug of war on a lawn" width="800" height="533" loading="lazy"><span>Team Building</span></button></li>
+        <li class="shot" data-cat="launch"><button><img src="images/events/thumbs/exhibition-stall.jpg" data-full="images/events/exhibition-stall.jpg" alt="Custom red and white exhibition stall for Mindray" width="800" height="600" loading="lazy"><span>Exhibition Stall</span></button></li>
+        <li class="shot" data-cat="wedding"><button><img src="images/events/thumbs/wedding-aisle.jpg" data-full="images/events/wedding-aisle.jpg" alt="Outdoor wedding seating with a red carpet aisle and draped canopy" width="800" height="533" loading="lazy"><span>Venue Styling</span></button></li>
+        <li class="shot" data-cat="live"><button><img src="images/events/thumbs/fire-act.jpg" data-full="images/events/fire-act.jpg" alt="Performers with flaming props at night" width="800" height="533" loading="lazy"><span>Live Entertainment</span></button></li>
+        <li class="shot" data-cat="corporate"><button><img src="images/events/thumbs/panel-discussion.jpg" data-full="images/events/panel-discussion.jpg" alt="Speakers seated on stage at the Trailblazers conclave" width="800" height="533" loading="lazy"><span>Panel Discussion</span></button></li>
+        <li class="shot" data-cat="brand"><button><img src="images/events/thumbs/branded-entrance.jpg" data-full="images/events/branded-entrance.jpg" alt="Hosts standing beside branded entrance panels" width="800" height="533" loading="lazy"><span>Branded Entrance</span></button></li>
+        <li class="shot" data-cat="launch"><button><img src="images/events/thumbs/launch-stage.jpg" data-full="images/events/launch-stage.jpg" alt="Launch stage with wide LED screens and floral edging" width="800" height="533" loading="lazy"><span>Launch Stage</span></button></li>
+        <li class="shot" data-cat="wedding"><button><img src="images/events/thumbs/engagement-decor.jpg" data-full="images/events/engagement-decor.jpg" alt="Engagement ceremony stage with initials and flowers" width="800" height="533" loading="lazy"><span>Engagement Decor</span></button></li>
+        <li class="shot" data-cat="live"><button><img src="images/events/thumbs/fashion-dance.jpg" data-full="images/events/fashion-dance.jpg" alt="Group dancing on stage in front of an LED wall" width="800" height="533" loading="lazy"><span>Cultural Programme</span></button></li>
+        <li class="shot" data-cat="corporate"><button><img src="images/events/thumbs/delegate-conference.jpg" data-full="images/events/delegate-conference.jpg" alt="Hall full of delegates working on laptops" width="800" height="531" loading="lazy"><span>MICE Event</span></button></li>
+        <li class="shot" data-cat="brand"><button><img src="images/events/thumbs/roadshow-drummers.jpg" data-full="images/events/roadshow-drummers.jpg" alt="Drummers performing outside a new restaurant on a red carpet" width="800" height="533" loading="lazy"><span>Brand Activation</span></button></li>
+        <li class="shot" data-cat="launch"><button><img src="images/events/thumbs/ribbon-cutting.jpg" data-full="images/events/ribbon-cutting.jpg" alt="Guests cutting a ribbon at an inauguration" width="800" height="533" loading="lazy"><span>Inauguration</span></button></li>
+        <li class="shot" data-cat="wedding"><button><img src="images/events/thumbs/floral-backdrop.jpg" data-full="images/events/floral-backdrop.jpg" alt="Wooden bench beneath strings of flowers beside the water" width="800" height="533" loading="lazy"><span>Floral Backdrop</span></button></li>
+        <li class="shot" data-cat="live"><button><img src="images/events/thumbs/troupe-show.jpg" data-full="images/events/troupe-show.jpg" alt="Dance troupe posing on a purple lit stage" width="800" height="533" loading="lazy"><span>Annual Gathering</span></button></li>
+        <li class="shot" data-cat="corporate"><button><img src="images/events/thumbs/lamp-lighting.jpg" data-full="images/events/lamp-lighting.jpg" alt="Dignitaries lighting a ceremonial lamp at a conference" width="800" height="532" loading="lazy"><span>Conference Opening</span></button></li>
+        <li class="shot" data-cat="brand"><button><img src="images/events/thumbs/festive-installation.jpg" data-full="images/events/festive-installation.jpg" alt="Decorated swing installation for a festive campaign" width="800" height="533" loading="lazy"><span>Festive Activation</span></button></li>
+        <li class="shot" data-cat="corporate"><button><img src="images/events/thumbs/stage-celestia.jpg" data-full="images/events/stage-celestia.jpg" alt="Blue themed conference stage with lighting rig" width="800" height="533" loading="lazy"><span>Stage Design</span></button></li>
+        <li class="shot" data-cat="launch"><button><img src="images/events/thumbs/green-entrance.jpg" data-full="images/events/green-entrance.jpg" alt="Building entrance styled with greenery and welcome panels" width="800" height="533" loading="lazy"><span>Entrance Styling</span></button></li>
+        <li class="shot" data-cat="wedding"><button><img src="images/events/thumbs/wedding-walkway.jpg" data-full="images/events/wedding-walkway.jpg" alt="Orange draped walkway with a red carpet" width="800" height="533" loading="lazy"><span>Wedding Walkway</span></button></li>
+        <li class="shot" data-cat="live"><button><img src="images/events/thumbs/light-show.jpg" data-full="images/events/light-show.jpg" alt="Performer on stage with blue light beams" width="800" height="533" loading="lazy"><span>Light and Sound</span></button></li>
+        <li class="shot" data-cat="corporate"><button><img src="images/events/thumbs/education-conclave.jpg" data-full="images/events/education-conclave.jpg" alt="Audience seated at the Future Kerala Education Conclave" width="800" height="533" loading="lazy"><span>Education Conclave</span></button></li>
+        <li class="shot" data-cat="brand"><button><img src="images/events/thumbs/venue-welcome.jpg" data-full="images/events/venue-welcome.jpg" alt="Branded welcome panels at a venue entrance" width="800" height="533" loading="lazy"><span>Venue Branding</span></button></li>
+        <li class="shot" data-cat="launch"><button><img src="images/events/thumbs/msd-stall.jpg" data-full="images/events/msd-stall.jpg" alt="Compact branded exhibition stall for MSD" width="800" height="600" loading="lazy"><span>Customised Stall</span></button></li>
+        <li class="shot" data-cat="wedding"><button><img src="images/events/thumbs/temple-stage.jpg" data-full="images/events/temple-stage.jpg" alt="Ornate traditional stage with floral pillars" width="800" height="533" loading="lazy"><span>Traditional Decor</span></button></li>
+        <li class="shot" data-cat="live"><button><img src="images/events/thumbs/onam-celebration.jpg" data-full="images/events/onam-celebration.jpg" alt="Performer dressed as Maveli walking among seated guests" width="800" height="533" loading="lazy"><span>Onam Celebration</span></button></li>
+        <li class="shot" data-cat="corporate"><button><img src="images/events/thumbs/trailblazers-stage.jpg" data-full="images/events/trailblazers-stage.jpg" alt="Conclave stage with beams of light and LED screens" width="800" height="533" loading="lazy"><span>Conference Production</span></button></li>
+        <li class="shot" data-cat="brand"><button><img src="images/events/thumbs/entrance-arch.jpg" data-full="images/events/entrance-arch.jpg" alt="Branded arch at the Trailblazers conclave entrance" width="800" height="533" loading="lazy"><span>Entrance Arch</span></button></li>
+        <li class="shot" data-cat="launch"><button><img src="images/events/thumbs/product-stage.jpg" data-full="images/events/product-stage.jpg" alt="Stage set for the French Collection product launch" width="800" height="533" loading="lazy"><span>Product Launch</span></button></li>
+        <li class="shot" data-cat="wedding"><button><img src="images/events/thumbs/drape-stage.jpg" data-full="images/events/drape-stage.jpg" alt="Stage with red and white drapes and warm lighting" width="800" height="455" loading="lazy"><span>Stage Decor</span></button></li>
+        <li class="shot" data-cat="live"><button><img src="images/events/thumbs/runway-setup.jpg" data-full="images/events/runway-setup.jpg" alt="Fashion runway set up in an indoor stadium" width="800" height="450" loading="lazy"><span>Fashion Show</span></button></li>
+        <li class="shot" data-cat="corporate"><button><img src="images/events/thumbs/onam-games.jpg" data-full="images/events/onam-games.jpg" alt="Colleagues in festive dress playing tug of war" width="800" height="533" loading="lazy"><span>Employee Engagement</span></button></li>
+        <li class="shot" data-cat="brand"><button><img src="images/events/thumbs/logo-letters.jpg" data-full="images/events/logo-letters.jpg" alt="Large three dimensional ICGE logo letters on a lawn" width="800" height="600" loading="lazy"><span>3D Branding</span></button></li>
+        <li class="shot" data-cat="launch"><button><img src="images/events/thumbs/product-display.jpg" data-full="images/events/product-display.jpg" alt="Bathroom fittings displayed for a product showcase" width="800" height="533" loading="lazy"><span>Product Display</span></button></li>
+        <li class="shot" data-cat="wedding"><button><img src="images/events/thumbs/welcome-sign.jpg" data-full="images/events/welcome-sign.jpg" alt="Floral wedding welcome board with marigolds" width="533" height="800" loading="lazy"><span>Welcome Signage</span></button></li>
+        <li class="shot" data-cat="live"><button><img src="images/events/thumbs/violin-act.jpg" data-full="images/events/violin-act.jpg" alt="Violinist performing on a pink lit stage" width="800" height="533" loading="lazy"><span>Special Act</span></button></li>
+        <li class="shot" data-cat="corporate"><button><img src="images/events/thumbs/awards.jpg" data-full="images/events/awards.jpg" alt="Two award trophies for a recognition programme" width="533" height="800" loading="lazy"><span>Awards</span></button></li>
+        <li class="shot" data-cat="corporate"><button><img src="images/events/thumbs/inaugural-dais.jpg" data-full="images/events/inaugural-dais.jpg" alt="Guests seated at a dais behind a ceremonial lamp" width="800" height="533" loading="lazy"><span>Anniversary Function</span></button></li>
+        <li class="shot" data-cat="launch"><button><img src="images/events/thumbs/opening-ceremony.jpg" data-full="images/events/opening-ceremony.jpg" alt="Group at a ribbon cutting ceremony" width="800" height="533" loading="lazy"><span>Opening Ceremony</span></button></li>
+        <li class="shot" data-cat="wedding"><button><img src="images/events/thumbs/night-lighting.jpg" data-full="images/events/night-lighting.jpg" alt="Garden wall covered in warm string lights" width="800" height="600" loading="lazy"><span>Evening Lighting</span></button></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="rise">
+        <p class="closing__line">Explore the moments that continue to inspire us, and the memories we've had the privilege of creating.</p>
+        <a class="button button--black" href="contact.html">Create Yours With Us <i aria-hidden="true">&rarr;</i></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot__tag">Designing Experiences. <em>Building Connections.</em> Creating Lasting Memories.</p>
+    <div class="foot__inner">
+      <div class="foot__brand">
+        <a class="foot__logo" href="index.html"><img src="images/logo.png" alt="Mellow Outlook Events" width="600" height="256" loading="lazy"></a>
+        <p>At Mellow Outlook Events, we believe every occasion deserves to be extraordinary. Through creativity, precision, and flawless execution, we transform ideas into experiences that leave a lasting impression.</p>
+      </div>
+      <nav aria-label="Quick links"><h2>Quick Links</h2><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="services.html">Experiences We Create</a></li><li><a href="work.html">Our Work</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="blog.html">Stories &amp; Insights</a></li><li><a href="contact.html">Contact Us</a></li></ul></nav>
+      <nav aria-label="Experiences"><h2>Experiences</h2><ul><li><a href="services.html#corporate-events">Corporate Events</a></li><li><a href="services.html#product-launches">Product Launches</a></li><li><a href="services.html#brand-activations">Brand Activations</a></li><li><a href="services.html#mice-events">MICE Events</a></li><li><a href="services.html#employee-engagement">Employee Engagement</a></li><li><a href="services.html#weddings">Weddings</a></li></ul></nav>
+      <div class="foot__talk"><h2>Let's Talk</h2><p>Every memorable experience begins with a conversation.</p><a class="button button--yellow" href="contact.html">Contact Us <i aria-hidden="true">&rarr;</i></a></div>
+    </div>
+    <div class="foot__base"><p>&copy; 2026 Mellow Outlook Events</p><p>Across South India</p><a href="#header">Back to top &uarr;</a></div>
+  </footer>
+
+  <dialog class="viewer" id="viewer" aria-label="Photograph">
+    <button class="viewer__btn viewer__close" data-act="close" aria-label="Close">&times;</button>
+    <button class="viewer__btn viewer__prev" data-act="prev" aria-label="Previous photograph">&larr;</button>
+    <figure><img id="viewer-img" alt=""><figcaption><b id="viewer-cap"></b><span id="viewer-count" aria-live="polite"></span></figcaption></figure>
+    <button class="viewer__btn viewer__next" data-act="next" aria-label="Next photograph">&rarr;</button>
+  </dialog>
+
+</body>
+</html>

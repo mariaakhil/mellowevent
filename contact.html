@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us | Mellow Outlook Events</title>
+  <meta name="description" content="Start a conversation with Mellow Outlook Events about your next experience.">
+  <meta name="theme-color" content="#0e0d0e">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600;700&family=Manrope:wght@400;500;600&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/services.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/navbar.js" defer></script>
+  <script src="js/about.js" defer></script>
+  <script src="js/contact.js" defer></script>
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header" id="header">
+
+    <div class="topline">
+      <div class="topline__inner">
+        <p>Designing Experiences. Building Connections. Creating Lasting Memories.</p>
+        <p class="topline__place">Across South India</p>
+      </div>
+    </div>
+
+    <div class="bar">
+      <div class="bar__inner">
+
+        <a class="logo" href="index.html" aria-label="Mellow Outlook Events - home">
+          <img src="images/logo.png" alt="Mellow Outlook Events" width="600" height="256">
+        </a>
+
+        <nav class="menu" id="menu" aria-label="Main">
+          <ul class="menu__side menu__side--left">
+            <li style="--i:1"><a class="link" href="index.html"><span data-text="Home">Home</span></a></li>
+            <li style="--i:2"><a class="link" href="about.html"><span data-text="About Us">About Us</span></a></li>
+            <li class="has-sub" id="has-sub" style="--i:3">
+              <a class="link" href="services.html"><span data-text="Services">Services</span></a>
+              <button class="sub-toggle" id="sub-toggle" aria-expanded="false" aria-controls="sub" aria-label="Show services"><i aria-hidden="true"></i></button>
+
+              <div class="sub" id="sub">
+                <div class="sub__panel">
+                  <ol class="sub__grid">
+                    <li><a href="services.html#corporate-events"><b>Corporate Events</b><span>Conferences, annual days, awards</span></a></li>
+                    <li><a href="services.html#product-launches"><b>Product Launches</b><span>Concept, stage and production</span></a></li>
+                    <li><a href="services.html#brand-activations"><b>Brand Activations &amp; BTL</b><span>Roadshows and mall activations</span></a></li>
+                    <li><a href="services.html#mice-events"><b>MICE Events</b><span>Meetings, incentives, conferences</span></a></li>
+                    <li><a href="services.html#exhibitions"><b>Exhibitions &amp; Stalls</b><span>Design, fabrication, installation</span></a></li>
+                    <li><a href="services.html#employee-engagement"><b>Employee Engagement</b><span>Recognition and team building</span></a></li>
+                    <li><a href="services.html#special-events"><b>Special Events</b><span>Fashion, sports, CSR, culture</span></a></li>
+                    <li><a href="services.html#weddings"><b>Weddings &amp; Celebrations</b><span>Personal, elegant, memorable</span></a></li>
+                  </ol>
+                </div>
+              </div>
+            </li>
+          </ul>
+
+          <ul class="menu__side menu__side--right">
+            <li style="--i:4"><a class="link" href="gallery.html"><span data-text="Gallery">Gallery</span></a></li>
+            <li style="--i:5"><a class="link" href="blog.html"><span data-text="Blog">Blog</span></a></li>
+            <li style="--i:6"><a class="link link--cta is-active" href="contact.html" aria-current="page"><span data-text="Contact Us">Contact Us</span></a></li>
+          </ul>
+        </nav>
+
+        <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+      <span class="bar__progress" aria-hidden="true"></span>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="banner banner--text" aria-labelledby="page-title">
+      <p class="label label--light">Contact us</p>
+      <h1 class="heading heading--light" id="page-title">Let's start <em>a conversation</em></h1>
+      <p>Every memorable experience begins with a conversation.</p>
+    </section>
+
+    <section class="reach">
+      <div class="wrap reach__grid">
+        <div class="rise">
+          <p class="label">We'd love to hear from you</p>
+          <h2 class="heading">Designing experiences. <em>Creating memories. Inspiring connections.</em></h2>
+          <p>Whether you're planning a corporate conference, product launch, brand activation, exhibition, wedding, or a private celebration, our team is ready to transform your vision into an unforgettable experience.</p>
+          <p>We'd love to hear your ideas and explore how we can bring them to life.</p>
+          <p>At Mellow Outlook Events, we believe every occasion deserves to be extraordinary. Through creativity, precision, and flawless execution, we transform ideas into experiences that leave a lasting impression.</p>
+          <p class="reach__area">Serving clients across South India</p>
+        </div>
+        <form class="form rise" id="enquiry">
+          <h2>Tell us about your event</h2>
+          <label>Your name<input name="name" autocomplete="name" required></label>
+          <div class="form__two">
+            <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+            <label><span>Email <small>(optional)</small></span><input name="email" type="email" autocomplete="email"></label>
+          </div>
+          <div class="form__two">
+            <label>Type of event<select name="service" required><option value="">Choose one</option><option value="corporate-events">Corporate Event</option><option value="product-launches">Product Launch</option><option value="brand-activations">Brand Activation &amp; BTL</option><option value="mice-events">MICE Event</option><option value="exhibitions">Exhibition &amp; Stall</option><option value="employee-engagement">Employee Engagement</option><option value="special-events">Special Event</option><option value="weddings">Wedding or Celebration</option><option value="other">Something else</option></select></label>
+            <label><span>Event date <small>(optional)</small></span><input name="date" type="date"></label>
+          </div>
+          <label>Your ideas<textarea name="message" rows="4" required></textarea></label>
+          <button class="button button--black" type="submit">Send Enquiry <i aria-hidden="true">&rarr;</i></button>
+          <p class="form__note" id="form-note" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot__tag">Designing Experiences. <em>Building Connections.</em> Creating Lasting Memories.</p>
+    <div class="foot__inner">
+      <div class="foot__brand">
+        <a class="foot__logo" href="index.html"><img src="images/logo.png" alt="Mellow Outlook Events" width="600" height="256" loading="lazy"></a>
+        <p>At Mellow Outlook Events, we believe every occasion deserves to be extraordinary. Through creativity, precision, and flawless execution, we transform ideas into experiences that leave a lasting impression.</p>
+      </div>
+      <nav aria-label="Quick links"><h2>Quick Links</h2><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="services.html">Experiences We Create</a></li><li><a href="work.html">Our Work</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="blog.html">Stories &amp; Insights</a></li><li><a href="contact.html">Contact Us</a></li></ul></nav>
+      <nav aria-label="Experiences"><h2>Experiences</h2><ul><li><a href="services.html#corporate-events">Corporate Events</a></li><li><a href="services.html#product-launches">Product Launches</a></li><li><a href="services.html#brand-activations">Brand Activations</a></li><li><a href="services.html#mice-events">MICE Events</a></li><li><a href="services.html#employee-engagement">Employee Engagement</a></li><li><a href="services.html#weddings">Weddings</a></li></ul></nav>
+      <div class="foot__talk"><h2>Let's Talk</h2><p>Every memorable experience begins with a conversation.</p><a class="button button--yellow" href="contact.html">Contact Us <i aria-hidden="true">&rarr;</i></a></div>
+    </div>
+    <div class="foot__base"><p>&copy; 2026 Mellow Outlook Events</p><p>Across South India</p><a href="#header">Back to top &uarr;</a></div>
+  </footer>
+
+</body>
+</html>
