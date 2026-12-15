@@ -1,0 +1,8 @@
+/* Mellow Outlook Events - touches on top of Unfold */
+#nav-sidebar, aside, [id*="sidebar"] { --mellow-black: #0e0d0e; }
+.bg-primary-600 { background-color: #eeb71d !important; color: #0e0d0e !important; }
+.bg-primary-600:hover { background-color: #d9a512 !important; }
+button[type="submit"].bg-primary-600, input[type="submit"].bg-primary-600 { font-weight: 600; letter-spacing: .02em; }
+h1, h2, .text-xl { letter-spacing: .01em; }
+img[src*="logo-word"] { max-height: 28px; width: auto; }
+.login-brand img { max-height: 56px; }

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ post.title }} | Mellow Outlook Events{% endblock %}
+{% block description %}{{ post.excerpt }}{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/blog.css' %}">
+{% endblock %}
+{% block page_js %}<script src="{% static 'js/about.js' %}" defer></script>
+{% endblock %}
+{% block content %}
+    <section class="banner banner--post" aria-labelledby="page-title">
+      <p class="label label--light">{{ post.category }} &middot; {{ post.read_minutes }} min read</p>
+      <h1 id="page-title">{{ post.title }}</h1>
+    </section>
+
+    <div class="post">
+      <img class="post__hero" src="{% if post.hero_image %}{{ post.hero_image.url }}{% else %}{{ post.image.url }}{% endif %}" alt="{{ post.hero_alt }}">
+      <div class="post__layout">
+        <article class="post__body">
+        {{ post.body|safe }}
+        </article>
+        <aside class="post__side">
+          <div class="side side--cta">
+            <p>Ready to create your next experience?</p>
+            <a class="button button--black" href="{% url 'contact' %}">Get in Touch <i aria-hidden="true">&rarr;</i></a>
+          </div>
+          {% if next_post %}<a class="side side--next" href="{% url 'blog_post' next_post.slug %}">
+            <small>Read next</small>
+            <b>{{ next_post.short_title|default:next_post.title }}</b>
+          </a>{% endif %}
+          <a class="side__back" href="{% url 'blog' %}">&larr; All articles</a>
+        </aside>
+      </div>
+    </div>
+  
+{% endblock %}

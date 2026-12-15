@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}About Us | Mellow Outlook Events{% endblock %}
+{% block description %}Mellow Outlook Events designs corporate events, product launches, MICE, brand activations, exhibitions and weddings across South India.{% endblock %}
+{% block page_css %}{% endblock %}
+{% block page_js %}<script src="{% static 'js/about.js' %}" defer></script>
+{% endblock %}
+{% block content %}
+    <section class="banner" aria-labelledby="page-title">
+      <p class="label label--light">{{ about.banner_label }}</p>
+      <h1 class="heading heading--light" id="page-title">{{ about.banner_heading }} <em>{{ about.banner_heading_em }}</em></h1>
+    </section>
+
+    <!-- ========== ABOUT: WHO WE ARE ========== -->
+    <section class="who" id="about" aria-labelledby="who-title">
+      <div class="who__inner">
+
+        <div class="who__media rise">
+          <img class="who__photo who__photo--main" src="{{ about.photo_main.url }}" alt="{{ about.photo_main_alt }}" loading="lazy">
+          <img class="who__photo who__photo--small" src="{{ about.photo_small.url }}" alt="{{ about.photo_small_alt }}" loading="lazy">
+          <div class="seal" aria-hidden="true">
+            <svg viewBox="0 0 140 140">
+              <defs><path id="ring" d="M70 70m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/></defs>
+              <text><textPath href="#ring" textLength="322">{{ about.seal_ring }}</textPath></text>
+            </svg>
+            <b>{{ about.seal_top }}<small>{{ about.seal_bottom }}</small></b>
+          </div>
+        </div>
+
+        <div class="who__copy">
+          <p class="label rise">{{ about.who_label }}</p>
+          <h2 class="heading rise" id="who-title">{{ about.who_heading }} <em>{{ about.who_heading_em }}</em></h2>
+          <p class="statement" id="statement">{{ about.statement }}</p>
+          {% for para in about.who_paragraphs %}<p class="rise">{{ para }}</p>
+          {% endfor %}<a class="button button--black rise" href="{% url 'contact' %}">{{ about.who_button }} <i aria-hidden="true">&rarr;</i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT: VISION AND MISSION ========== -->
+    <section class="aim" id="vision-mission" aria-labelledby="aim-title">
+      <div class="aim__inner">
+        <header class="aim__head rise">
+          <p class="label label--ink">{{ about.aim_label }}</p>
+          <h2 class="heading" id="aim-title">{{ about.aim_heading }} <em>{{ about.aim_heading_em }}</em></h2>
+        </header>
+        <div class="aim__grid">
+          <article class="aim__card aim__card--dark rise">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 24s8-13 21-13 21 13 21 13-8 13-21 13S3 24 3 24z"/><circle cx="24" cy="24" r="6"/></svg>
+            <h3>Our <em>vision</em></h3>
+            <p class="aim__lead">{{ about.vision_lead }}</p>
+            {% if about.vision_text %}<p>{{ about.vision_text }}</p>{% endif %}
+          </article>
+          <article class="aim__card rise">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="22" cy="26" r="17"/><circle cx="22" cy="26" r="8"/><path d="M22 26L42 6M34 6h8v8"/></svg>
+            <h3>Our <em>mission</em></h3>
+            <p class="aim__lead">{{ about.mission_lead }}</p>
+            <ul>
+              {% for point in about.mission_list %}<li>{{ point }}</li>
+              {% endfor %}
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT: THE DIFFERENCE ========== -->
+    <section class="apart" aria-labelledby="apart-title">
+      <div class="apart__inner">
+        <header class="apart__head rise">
+          <p class="label label--light">{{ about.apart_label }}</p>
+          <h2 class="heading heading--light" id="apart-title">{{ about.apart_heading }} <em>{{ about.apart_heading_em }}</em></h2>
+        </header>
+        <ol class="reasons">
+          {% for r in reasons %}
+          <li class="reason rise">
+            <span class="reason__num">{{ forloop.counter|stringformat:"02d" }}</span>
+            <h3>{{ r.title }}{% if r.title_em %} <em>{{ r.title_em }}</em>{% endif %}</h3>
+            <p>{{ r.text }}</p>
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </section>
+  
+{% endblock %}

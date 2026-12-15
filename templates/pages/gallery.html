@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Gallery | Mellow Outlook Events{% endblock %}
+{% block description %}Photographs of corporate events, product launches, exhibitions, live shows and weddings from Mellow Outlook Events.{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/gallery.css' %}">
+{% endblock %}
+{% block page_js %}<script src="{% static 'js/about.js' %}" defer></script>
+  <script src="{% static 'js/gallery.js' %}" defer></script>
+{% endblock %}
+{% block content %}
+    <section class="banner" aria-labelledby="page-title">
+      <p class="label label--light">{{ gallery_text.page_label|default:"Our gallery" }}</p>
+      <h1 class="heading heading--light" id="page-title">{{ gallery_text.page_heading|default:"Moments" }} <em>{{ gallery_text.page_heading_em|default:"we've brought to life" }}</em></h1>
+      <p class="banner__text">{{ gallery_text.page_intro }}</p>
+    </section>
+
+    <section class="wall" aria-label="Photographs">
+      <div class="wall__inner">
+        <div class="filters" role="group" aria-label="Filter photographs">
+          <button class="filter is-on" data-filter="all" aria-pressed="true">All</button>
+          {% for cat in categories %}<button class="filter" data-filter="{{ cat.slug }}" aria-pressed="false">{{ cat.name }}</button>
+          {% endfor %}
+        </div>
+        <ul class="shots" id="shots">
+        {% for ph in photos %}<li class="shot" data-cat="{{ ph.category.slug }}"><button><img src="{{ ph.image.url }}" data-full="{{ ph.image.url }}" alt="{{ ph.alt_text }}" loading="lazy">{% if ph.caption %}<span>{{ ph.caption }}</span>{% endif %}</button></li>
+        {% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="rise">
+        <p class="closing__line">{{ gallery_text.closing_line }}</p>
+        <a class="button button--black" href="{% url 'contact' %}">{{ gallery_text.closing_button|default:"Create Yours With Us" }} <i aria-hidden="true">&rarr;</i></a>
+      </div>
+    </section>
+  
+{% endblock %}
+{% block after_footer %}
+<dialog class="viewer" id="viewer" aria-label="Photograph">
+    <button class="viewer__btn viewer__close" data-act="close" aria-label="Close">&times;</button>
+    <button class="viewer__btn viewer__prev" data-act="prev" aria-label="Previous photograph">&larr;</button>
+    <figure><img id="viewer-img" alt=""><figcaption><b id="viewer-cap"></b><span id="viewer-count" aria-live="polite"></span></figcaption></figure>
+    <button class="viewer__btn viewer__next" data-act="next" aria-label="Next photograph">&rarr;</button>
+  </dialog>
+{% endblock %}

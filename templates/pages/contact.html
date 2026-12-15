@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Contact Us | Mellow Outlook Events{% endblock %}
+{% block description %}Start a conversation with Mellow Outlook Events about your next experience.{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/services.css' %}">
+{% endblock %}
+{% block page_js %}<script src="{% static 'js/about.js' %}" defer></script>
+{% endblock %}
+{% block content %}
+    <section class="banner banner--text" aria-labelledby="page-title">
+      <p class="label label--light">{{ contact.banner_label|default:"Contact us" }}</p>
+      <h1 class="heading heading--light" id="page-title">{{ contact.banner_heading|default:"Let's start" }} <em>{{ contact.banner_heading_em|default:"a conversation" }}</em></h1>
+      <p>{{ contact.banner_text }}</p>
+    </section>
+
+    <section class="reach">
+      <div class="wrap reach__grid">
+        <div class="rise">
+          <p class="label">{{ contact.label|default:"We'd love to hear from you" }}</p>
+          <h2 class="heading">{{ contact.heading|default:"Designing experiences." }} <em>{{ contact.heading_em|default:"Creating memories. Inspiring connections." }}</em></h2>
+          {% for para in contact.paragraphs %}<p>{{ para }}</p>{% endfor %}
+          <p class="reach__area">{{ contact.area_line|default:"Serving clients across South India" }}</p>
+        </div>
+        <form class="form rise" id="enquiry" method="post" action="{% url 'contact' %}">
+          {% csrf_token %}
+          <h2>{{ contact.form_title|default:"Tell us about your event" }}</h2>
+          <label>Your name<input name="name" autocomplete="name" required></label>
+          <div class="form__two">
+            <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+            <label><span>Email <small>(optional)</small></span><input name="email" type="email" autocomplete="email"></label>
+          </div>
+          <div class="form__two">
+            <label>Type of event<select name="service" required><option value="">Choose one</option>{% for value, label in services %}<option value="{{ value }}"{% if value == selected_service %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+            <label><span>Event date <small>(optional)</small></span><input name="date" type="date"></label>
+          </div>
+          <label>Your ideas<textarea name="message" rows="4" required></textarea></label>
+          <button class="button button--black" type="submit">Send Enquiry <i aria-hidden="true">&rarr;</i></button>
+          <p class="form__note" id="form-note" role="status">{% for m in messages %}{{ m }} {% endfor %}</p>
+        </form>
+      </div>
+    </section>
+  
+{% endblock %}

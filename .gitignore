@@ -6,3 +6,9 @@ backup-navbar-v1/
 docs/
 css/style.css
 js/main.js
+
+# Django
+__pycache__/
+*.pyc
+staticfiles/
+.env

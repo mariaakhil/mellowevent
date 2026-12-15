@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Services | Mellow Outlook Events{% endblock %}
+{% block description %}Corporate events, product launches, brand activations, MICE, exhibitions, employee engagement, special events and weddings by Mellow Outlook Events.{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/services.css' %}">
+{% endblock %}
+{% block page_js %}<script src="{% static 'js/about.js' %}" defer></script>
+{% endblock %}
+{% block content %}
+    <section class="banner" aria-labelledby="page-title">
+      <p class="label label--light">What we do</p>
+      <h1 class="heading heading--light" id="page-title">Our <em>services</em></h1>
+      <nav class="jump" aria-label="Jump to a service">
+        <ul>
+            {% for sv in services %}<li><a href="#{{ sv.slug }}">{{ sv.nav_label }}</a></li>{% endfor %}
+        </ul>
+      </nav>
+    </section>
+
+    {% for sv in services %}
+    <section class="detail" id="{{ sv.slug }}" aria-labelledby="{{ sv.slug }}-title">
+      <div class="detail__inner">
+        <div class="detail__media rise">
+          <img src="{{ sv.image.url }}" alt="{{ sv.alt_text }}" loading="lazy">
+          <span aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
+        </div>
+        <div class="detail__copy rise">
+          <h2 class="heading" id="{{ sv.slug }}-title">{{ sv.title }}{% if sv.title_em %} <em>{{ sv.title_em }}</em>{% endif %}</h2>
+          {% if sv.subtitle %}<p class="detail__sub">{{ sv.subtitle }}</p>{% endif %}
+          {% for para in sv.paragraphs %}<p>{{ para }}</p>{% endfor %}
+          <h3>What we provide</h3>
+          <ul class="chips">{% for c in sv.provides_list %}<li>{{ c }}</li>{% endfor %}</ul>
+          {% if sv.tagline %}<p class="detail__line">{{ sv.tagline }}</p>{% endif %}
+          <a class="button button--black" href="{% url 'contact' %}?service={{ sv.slug }}">Enquire Now <i aria-hidden="true">&rarr;</i></a>
+        </div>
+      </div>
+    </section>
+    {% endfor %}
+
+    <section class="endto">
+      <div class="rise">
+        <p class="label label--light">End-to-end experience solutions</p>
+        <h2 class="heading heading--light">From vision <em>to flawless execution</em></h2>
+        <p>Every extraordinary experience begins with a vision and is brought to life through thoughtful planning and flawless execution. At Mellow Outlook Events, we offer comprehensive end-to-end experience solutions, managing every stage of the journey—from concept development and creative strategy to venue selection, production, logistics, guest management, technical support, and on-site coordination. Our integrated approach ensures every detail is seamlessly executed, allowing you to focus on your guests while we bring your vision to life with confidence and precision.</p>
+        <p>From the first idea to the final applause, we make every moment count.</p>
+        <a class="button button--yellow" href="{% url 'contact' %}">Start a Conversation <i aria-hidden="true">&rarr;</i></a>
+      </div>
+    </section>
+{% endblock %}

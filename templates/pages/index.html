@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Mellow Outlook Events | Where Ideas Become Experiences{% endblock %}
+{% block description %}Mellow Outlook Events designs corporate events, product launches, MICE, brand activations, exhibitions and weddings across South India.{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/services.css' %}">
+  <link rel="stylesheet" href="{% static 'css/gallery.css' %}">
+  <link rel="stylesheet" href="{% static 'css/blog.css' %}">
+{% endblock %}
+{% block page_js %}<script src="{% static 'js/hero.js' %}" defer></script>
+  <script src="{% static 'js/about.js' %}" defer></script>
+  <script src="{% static 'js/gallery.js' %}" defer></script>
+{% endblock %}
+{% block content %}
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+
+      <!-- stage lights and confetti -->
+      <div class="stage" aria-hidden="true">
+        <span class="beam beam--1"></span><span class="beam beam--2"></span><span class="beam beam--3"></span>
+        <canvas id="confetti"></canvas>
+      </div>
+
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="kicker">{{ hero.kicker|default:"Experience designers &middot; South India" }}</p>
+          <h1 class="headline" id="hero-title">
+            <span class="headline__thin">{{ hero.headline_thin|default:"Where Ideas" }}</span>
+            <span class="headline__gold">{{ hero.headline_gold|default:"Become" }}</span>
+            <span class="headline__slab">{{ hero.headline_slab|default:"Experiences" }}</span>
+          </h1>
+          <p class="hero__lead">{% if hero %}{{ hero.lead }}{% else %}We are more than event managers. We are experience designers, transforming visions into immersive moments that captivate audiences and leave lasting impressions.{% endif %}</p>
+          <div class="hero__actions">
+            <a class="button button--yellow" href="{% if hero %}{{ hero.primary_link }}{% else %}{% url 'contact' %}{% endif %}">{{ hero.primary_text|default:"Start a Conversation" }} <i aria-hidden="true">&rarr;</i></a>
+            <a class="button button--ghost" href="{% if hero %}{{ hero.secondary_link }}{% else %}#services{% endif %}">{{ hero.secondary_text|default:"Explore Services" }}</a>
+          </div>
+        </div>
+
+        <div class="show" id="show" role="region" aria-roledescription="carousel" aria-label="Experiences we create">
+          <div class="show__frame">
+            {% for s in slides %}
+            <figure class="slide{% if forloop.first %} is-on{% endif %}">
+              <img src="{{ s.image.url }}" alt="{{ s.alt_text }}"{% if forloop.first %} fetchpriority="high"{% endif %}>
+              <figcaption><b>{{ s.title }}</b><span>{{ s.caption }}</span></figcaption>
+            </figure>
+            {% endfor %}
+          </div>
+          <div class="show__nav">
+            {% for s in slides %}<button class="tab{% if forloop.first %} is-on{% endif %}"{% if forloop.first %} aria-current="true"{% endif %}><span>{{ s.tab_label }}</span><i></i></button>
+            {% endfor %}
+            <button class="pause" id="pause" aria-pressed="false" aria-label="Pause slideshow"></button>
+          </div>
+        </div>
+
+        <dl class="facts">
+          {% for s in stats %}<div><dd{% if s.count_to %} data-count="{{ s.count_to }}"{% endif %}>{{ s.value }}</dd><dt>{{ s.label }}</dt></div>
+          {% endfor %}
+        </dl>
+      </div>
+
+      <div class="ribbon" aria-label="Our experiences">
+        <div class="ribbon__track">
+          <ul>{% for i in ticker %}<li>{{ i.text }}</li>{% endfor %}</ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT (short introduction; full text is on about.html) ========== -->
+    <section class="who intro" id="about" aria-labelledby="who-title">
+      <div class="who__inner">
+
+        <div class="who__media rise">
+          <img class="who__photo who__photo--main" src="{% static 'images/events/trailblazers-stage.jpg' %}" alt="Conclave stage with beams of light and LED screens" loading="lazy">
+          <img class="who__photo who__photo--small" src="{% static 'images/events/lamp-lighting.jpg' %}" alt="Dignitaries lighting a ceremonial lamp at a conference" loading="lazy">
+          <div class="seal" aria-hidden="true">
+            <svg viewBox="0 0 140 140">
+              <defs><path id="ring" d="M70 70m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/></defs>
+              <text><textPath href="#ring" textLength="322">Designing Experiences &#8226; Creating Memories &#8226;</textPath></text>
+            </svg>
+            <b>EST.<small>2016</small></b>
+          </div>
+        </div>
+
+        <div class="who__copy">
+          <p class="label rise">Who we are</p>
+          <h2 class="heading rise" id="who-title">Designing Experiences <em>that stay with you</em></h2>
+          <p class="statement" id="statement">Great experiences are imagined with creativity, shaped by strategy, and brought to life through flawless execution.</p>
+          <ul class="points">
+            <li class="rise"><b>Thoughtfully <em>Designed</em></b><span>Built around your story and audience</span></li>
+            <li class="rise"><b>Creatively <em>Curated</em></b><span>Concept, styling and production</span></li>
+            <li class="rise"><b>Meticulously <em>Executed</em></b><span>Every stage managed with precision</span></li>
+            <li class="rise"><b>Built on <em>Trust</em></b><span>Professional, transparent, reliable</span></li>
+          </ul>
+          <a class="button button--black rise" href="{% url 'about' %}">More About Us <i aria-hidden="true">&rarr;</i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SERVICES (overview; full details are on services.html) ========== -->
+    <section class="serve" id="services" aria-labelledby="serve-title">
+      <div class="serve__inner">
+        <header class="serve__head">
+          <div class="rise">
+            <p class="label label--light">Our services</p>
+            <h2 class="heading heading--light" id="serve-title">Experiences <em>we create</em></h2>
+          </div>
+          <div class="serve__intro rise">
+            <p>Every celebration tells a different story, and every client has a unique vision.</p>
+            <a class="button button--yellow" href="{% url 'services' %}">View All Services <i aria-hidden="true">&rarr;</i></a>
+          </div>
+        </header>
+        <ul class="tiles">
+          {% for sv in services %}
+          <li class="tile rise">
+            <a href="{% url 'services' %}#{{ sv.slug }}">
+              <img src="{{ sv.image.url }}" alt="" loading="lazy">
+              <span class="tile__num">{{ forloop.counter|stringformat:"02d" }}</span>
+              <span class="tile__text"><b>{{ sv.nav_label }}</b><small>{{ sv.tile_text }}</small></span>
+              <span class="tile__go" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== WHY CHOOSE US ========== -->
+    <section class="why" id="why" aria-labelledby="why-title">
+      <div class="wrap why__grid">
+        <div class="why__intro rise">
+          <p class="label">{{ why.label|default:"Why choose us" }}</p>
+          <h2 class="heading" id="why-title">{{ why.heading|default:"Why" }} <em>{{ why.heading_em|default:"Mellow Outlook Events?" }}</em></h2>
+          <p>{{ why.intro }}</p>
+          <a class="button button--black" href="{{ why.button_link|default:'/about/' }}">{{ why.button_text|default:"Know Us Better" }} <i aria-hidden="true">&rarr;</i></a>
+        </div>
+        <ul class="why__list">
+          {% for r in reasons %}
+          <li class="why__card rise"><span aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span><h3>{{ r.title }}{% if r.title_em %} <em>{{ r.title_em }}</em>{% endif %}</h3><p>{{ r.text }}</p></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== OUR WORK (preview) ========== -->
+    <section class="jobs" id="work" aria-labelledby="jobs-title">
+      <div class="wrap">
+        <header class="split rise">
+          <div><p class="label label--light">{{ work_text.home_label|default:"Our work" }}</p><h2 class="heading heading--light" id="jobs-title">{{ work_text.home_heading|default:"Every experience" }} <em>{{ work_text.home_heading_em|default:"has a story" }}</em></h2></div>
+          <a class="button button--yellow" href="{% url 'work' %}">{{ work_text.home_button|default:"View Our Work" }} <i aria-hidden="true">&rarr;</i></a>
+        </header>
+        <ul class="jobs__list">
+          {% for p in projects|slice:":3" %}
+          <li class="job rise{% if p.cover %} job--photo{% endif %}"><a href="{% url 'work' %}#{{ p.slug }}">{% if p.cover %}<img src="{{ p.cover.url }}" alt="" loading="lazy">{% endif %}
+            <span class="job__fig">{{ p.figure }}</span><b>{{ p.client }}</b><em>{{ p.label }}</em><span class="job__go">View story &rarr;</span></a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== BY THE NUMBERS + TRUSTED BRANDS ========== -->
+    <section class="trust" aria-labelledby="trust-title">
+      <div class="wrap">
+        <header class="center rise"><p class="label label--ink">Our impact</p><h2 class="heading" id="trust-title">By the <em>numbers</em></h2></header>
+        <dl class="numbers rise"><div><dt>Experiences Successfully Delivered</dt><dd>1000+</dd></div><div><dt>Crafting Events. Creating Connections.</dt><dd>A DECADE+</dd></div><div><dt>Corporate Clients Served</dt><dd>25+</dd></div><div><dt>Guests Managed at a Single Experience</dt><dd>4,000+</dd></div></dl>
+        <p class="trust__across rise">Across South India. Delivering Exceptional Experiences with Passion and Precision.</p>
+        <div class="brands rise">
+          <h3>Trusted by leading brands</h3>
+          <p>Over the years, we have had the privilege of collaborating with respected organisations across diverse industries, delivering experiences that strengthen brands, engage audiences, and create meaningful connections.</p>
+          <ul><li>Federal Bank</li><li>Legrand</li><li>Indian Bank</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== GALLERY (preview; full set is on gallery.html) ========== -->
+    <section class="peek" id="gallery" aria-labelledby="peek-title">
+      <header class="peek__head">
+        <div class="rise">
+          <p class="label label--ink">{{ gallery_text.home_label|default:"Gallery" }}</p>
+          <h2 class="heading" id="peek-title">{{ gallery_text.home_heading|default:"Moments" }} <em>{{ gallery_text.home_heading_em|default:"we've brought to life" }}</em></h2>
+        </div>
+        <div class="peek__intro rise">
+          <p>{{ gallery_text.home_intro }}</p>
+          <a class="button button--black" href="{% url 'gallery' %}">{{ gallery_text.home_button|default:"View Full Gallery" }} <i aria-hidden="true">&rarr;</i></a>
+        </div>
+      </header>
+
+      <div class="reels" id="reels">
+        <div class="reel">
+          <ul class="reel__track">
+            {% for ph in reel_one %}<li><a class="frame" href="{% url 'gallery' %}"><img src="{{ ph.image.url }}" alt="{{ ph.alt_text }}" loading="lazy"><span>{{ ph.home_label }}</span></a></li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="reel reel--back">
+          <ul class="reel__track">
+            {% for ph in reel_two %}<li><a class="frame" href="{% url 'gallery' %}"><img src="{{ ph.image.url }}" alt="{{ ph.alt_text }}" loading="lazy"><span>{{ ph.home_label }}</span></a></li>
+            {% endfor %}
+          </ul>
+        </div>
+        <button class="reels__pause" id="reels-pause" aria-pressed="false">Pause photos</button>
+      </div>
+    </section>
+
+    <!-- ========== BLOG (preview; full articles have their own pages) ========== -->
+    <section class="journal" id="blog" aria-labelledby="journal-title">
+      <div class="journal__inner">
+        <header class="journal__head">
+          <div class="rise">
+            <p class="label">Blog</p>
+            <h2 class="heading" id="journal-title">Stories <em>&amp; insights</em></h2>
+          </div>
+          <a class="button button--black rise" href="{% url 'blog' %}">View All Articles <i aria-hidden="true">&rarr;</i></a>
+        </header>
+        <div class="stories">
+        {% for post in posts|slice:":2" %}
+        <article class="story rise">
+          <a class="story__media" href="{% url 'blog_post' post.slug %}" tabindex="-1" aria-hidden="true"><img src="{{ post.image.url }}" alt="" loading="lazy"><span>{{ forloop.counter|stringformat:"02d" }}</span></a>
+          <div class="story__body">
+            <p class="story__meta"><b>{{ post.category }}</b> {{ post.read_minutes }} min read</p>
+            <h3><a href="{% url 'blog_post' post.slug %}">{{ post.title }}</a></h3>
+            <p>{{ post.excerpt }}</p>
+            <span class="story__more" aria-hidden="true">Read article &rarr;</span>
+          </div>
+        </article>
+        {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT (preview) ========== -->
+    <section class="talk" id="contact" aria-labelledby="talk-title">
+      <div class="wrap">
+        <div class="talk__main rise">
+          <p class="label label--ink">Contact us</p>
+          <h2 class="heading" id="talk-title">Let's create something <em>extraordinary</em></h2>
+          <p>Every remarkable experience begins with a conversation.</p>
+          <p>Whether you're planning a corporate gathering, unveiling a new product, celebrating a milestone, or bringing people together for an unforgettable occasion, we're here to transform your vision into reality.</p>
+          <p>Let's create an experience your guests will remember long after the lights go down.</p>
+          <a class="button button--black" href="{% url 'contact' %}">Start a Conversation <i aria-hidden="true">&rarr;</i></a>
+        </div>
+        <blockquote class="talk__quote rise">
+          <p>Every Experience Begins with a Vision. <em>Every Success Begins with Mellow.</em></p>
+          <small>At Mellow Outlook Events, we don't simply organise occasions—we design experiences that inspire people, strengthen brands, and create lasting memories. Whatever your vision, our team is committed to transforming it into an experience that is seamless, meaningful, and truly unforgettable.</small>
+        </blockquote>
+      </div>
+    </section>
+  
+{% endblock %}

@@ -1,0 +1,88 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Mellow Outlook Events{% endblock %}</title>
+  <meta name="description" content="{% block description %}{% endblock %}">
+  <meta name="theme-color" content="#0e0d0e">
+  <link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600;700&family=Manrope:wght@400;500;600&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/navbar.css' %}">
+  <link rel="stylesheet" href="{% static 'css/hero.css' %}">
+  <link rel="stylesheet" href="{% static 'css/about.css' %}">
+{% block page_css %}{% endblock %}  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <script src="{% static 'js/navbar.js' %}" defer></script>
+{% block page_js %}{% endblock %}</head>
+<body>
+
+  <header class="header" id="header">
+
+    <div class="topline">
+      <div class="topline__inner">
+        <p>Designing Experiences. Building Connections. Creating Lasting Memories.</p>
+        <p class="topline__place">Across South India</p>
+      </div>
+    </div>
+
+    <div class="bar">
+      <div class="bar__inner">
+
+        <a class="logo" href="{% url 'home' %}" aria-label="Mellow Outlook Events - home">
+          <img src="{% static 'images/logo.png' %}" alt="Mellow Outlook Events" width="600" height="256">
+        </a>
+
+        <nav class="menu" id="menu" aria-label="Main">
+          <ul class="menu__side menu__side--left">
+            <li style="--i:1"><a class="link{% if page == 'home' %} is-active{% endif %}" href="{% if page == 'home' %}#home{% else %}{% url 'home' %}{% endif %}"{% if page == 'home' %} aria-current="page"{% endif %}><span data-text="Home">Home</span></a></li>
+            <li style="--i:2"><a class="link{% if page == 'about' %} is-active{% endif %}" href="{% url 'about' %}"{% if page == 'home' %} data-section="about"{% elif page == 'about' %} aria-current="page"{% endif %}><span data-text="About Us">About Us</span></a></li>
+            <li class="has-sub" id="has-sub" style="--i:3">
+              <a class="link{% if page == 'services' %} is-active{% endif %}" href="{% url 'services' %}"{% if page == 'home' %} data-section="services"{% elif page == 'services' %} aria-current="page"{% endif %}><span data-text="Services">Services</span></a>
+              <button class="sub-toggle" id="sub-toggle" aria-expanded="false" aria-controls="sub" aria-label="Show services"><i aria-hidden="true"></i></button>
+
+              <div class="sub" id="sub">
+                <div class="sub__panel">
+                  <ol class="sub__grid">
+                    {% for sv in nav_services %}<li><a href="{% url 'services' %}#{{ sv.slug }}"><b>{{ sv.nav_label }}</b><span>{{ sv.menu_text }}</span></a></li>
+                    {% endfor %}
+                  </ol>
+                </div>
+              </div>
+            </li>
+          </ul>
+
+          <ul class="menu__side menu__side--right">
+            <li style="--i:4"><a class="link{% if page == 'gallery' %} is-active{% endif %}" href="{% url 'gallery' %}"{% if page == 'home' %} data-section="gallery"{% elif page == 'gallery' %} aria-current="page"{% endif %}><span data-text="Gallery">Gallery</span></a></li>
+            <li style="--i:5"><a class="link{% if page == 'blog' %} is-active{% endif %}" href="{% url 'blog' %}"{% if page == 'home' %} data-section="blog"{% elif page == 'blog' %} aria-current="page"{% endif %}><span data-text="Blog">Blog</span></a></li>
+            <li style="--i:6"><a class="link link--cta{% if page == 'contact' %} is-active{% endif %}" href="{% url 'contact' %}"{% if page == 'home' %} data-section="contact"{% elif page == 'contact' %} aria-current="page"{% endif %}><span data-text="Contact Us">Contact Us</span></a></li>
+          </ul>
+        </nav>
+
+        <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+      <span class="bar__progress" aria-hidden="true"></span>
+    </div>
+  </header>
+
+  <main>
+{% block content %}{% endblock %}
+  </main>
+
+  <footer class="foot">
+    <p class="foot__tag">Designing Experiences. <em>Building Connections.</em> Creating Lasting Memories.</p>
+    <div class="foot__inner">
+      <div class="foot__brand">
+        <a class="foot__logo" href="{% url 'home' %}"><img src="{% static 'images/logo.png' %}" alt="Mellow Outlook Events" width="600" height="256" loading="lazy"></a>
+        <p>At Mellow Outlook Events, we believe every occasion deserves to be extraordinary. Through creativity, precision, and flawless execution, we transform ideas into experiences that leave a lasting impression.</p>
+      </div>
+      <nav aria-label="Quick links"><h2>Quick Links</h2><ul><li><a href="{% url 'home' %}">Home</a></li><li><a href="{% url 'about' %}">About Us</a></li><li><a href="{% url 'services' %}">Experiences We Create</a></li><li><a href="{% url 'work' %}">Our Work</a></li><li><a href="{% url 'gallery' %}">Gallery</a></li><li><a href="{% url 'blog' %}">Stories &amp; Insights</a></li><li><a href="{% url 'contact' %}">Contact Us</a></li></ul></nav>
+      <nav aria-label="Experiences"><h2>Experiences</h2><ul><li><a href="{% url 'services' %}#corporate-events">Corporate Events</a></li><li><a href="{% url 'services' %}#product-launches">Product Launches</a></li><li><a href="{% url 'services' %}#brand-activations">Brand Activations</a></li><li><a href="{% url 'services' %}#mice-events">MICE Events</a></li><li><a href="{% url 'services' %}#employee-engagement">Employee Engagement</a></li><li><a href="{% url 'services' %}#weddings">Weddings</a></li></ul></nav>
+      <div class="foot__talk"><h2>Let's Talk</h2><p>Every memorable experience begins with a conversation.</p><a class="button button--yellow" href="{% url 'contact' %}">Contact Us <i aria-hidden="true">&rarr;</i></a></div>
+    </div>
+    <div class="foot__base"><p>&copy; 2026 Mellow Outlook Events</p><p>Across South India</p><a href="#header">Back to top &uarr;</a></div>
+  </footer>
+{% block after_footer %}{% endblock %}
+</body>
+</html>

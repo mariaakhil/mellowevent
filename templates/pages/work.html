@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Our Work | Mellow Outlook Events{% endblock %}
+{% block description %}Event stories from Mellow Outlook Events: Federal Bank, Legrand and Indian Bank.{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/services.css' %}">
+{% endblock %}
+{% block page_js %}<script src="{% static 'js/about.js' %}" defer></script>
+{% endblock %}
+{% block content %}
+    <section class="banner banner--text" aria-labelledby="page-title">
+      <p class="label label--light">{{ work_text.page_label|default:"Our work" }}</p>
+      <h1 class="heading heading--light" id="page-title">{{ work_text.page_heading|default:"Every experience" }} <em>{{ work_text.page_heading_em|default:"has a story" }}</em></h1>
+      <p>{{ work_text.page_intro }}</p>
+      <nav class="jump" aria-label="Jump to a story"><ul>{% for p in projects %}<li><a href="#{{ p.slug }}">{{ p.client }}</a></li>{% endfor %}</ul></nav>
+    </section>
+
+    {% for p in projects %}
+    <section class="case" id="{{ p.slug }}" aria-labelledby="{{ p.slug }}-title">
+      <div class="wrap">
+        <header class="case__head rise"><span aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span><div><p class="label">{{ p.label }}</p><h2 class="heading" id="{{ p.slug }}-title">{{ p.client }}</h2><p class="case__fig">{{ p.figure }}</p></div></header>
+        {% with photos=p.photos.all %}{% if photos|length == 3 %}<div class="case__shots rise">{% elif photos %}<div class="case__shots case__shots--two rise">{% endif %}{% for ph in photos %}<img src="{{ ph.image.url }}" alt="{{ ph.alt_text }}" loading="lazy">{% endfor %}{% if photos %}</div>{% endif %}{% endwith %}
+        <div class="case__grid">
+          <div class="rise"><h3>{{ p.heading }}</h3>{% for para in p.paragraphs %}<p>{{ para }}</p>{% endfor %}{% if p.closing %}<p class="case__close">{{ p.closing }}</p>{% endif %}</div>
+          <aside class="case__list rise"><h3>Our contribution</h3><ul>{% for c in p.contribution_list %}<li>{{ c }}</li>{% endfor %}</ul></aside>
+        </div>
+      </div>
+    </section>
+    {% endfor %}
+
+    <section class="approach" aria-labelledby="approach-title">
+      <div class="wrap rise">
+        <p class="label label--light">{{ work_text.approach_label|default:"Our approach" }}</p>
+        <h2 class="heading heading--light" id="approach-title">{{ work_text.approach_heading|default:"Every experience begins with" }} <em>{{ work_text.approach_heading_em|default:"understanding your vision" }}</em></h2>
+        <ul class="approach__three">{% for a in approach %}<li>{{ a.title }}</li>{% endfor %}</ul>
+        {% for a in approach %}<p>{{ a.text }}</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="next">
+      <div class="wrap rise">
+        <h2 class="heading">{{ work_text.cta_heading|default:"Let's create your" }} <em>{{ work_text.cta_heading_em|default:"next success story" }}</em></h2>
+        {% for para in work_text.cta_paragraphs %}<p>{{ para }}</p>{% endfor %}{% if work_text.cta_highlight %}<p><strong>{{ work_text.cta_highlight }}</strong></p>{% endif %}
+        <a class="button button--black" href="{% url 'contact' %}">{{ work_text.cta_button|default:"Start a Conversation" }} <i aria-hidden="true">&rarr;</i></a>
+      </div>
+    </section>
+  
+{% endblock %}

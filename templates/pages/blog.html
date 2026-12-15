@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Blog | Mellow Outlook Events{% endblock %}
+{% block description %}Stories and insights on event planning from Mellow Outlook Events.{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/blog.css' %}">
+{% endblock %}
+{% block page_js %}<script src="{% static 'js/about.js' %}" defer></script>
+{% endblock %}
+{% block content %}
+    <section class="banner" aria-labelledby="page-title">
+      <p class="label label--light">Our blog</p>
+      <h1 class="heading heading--light" id="page-title">Stories <em>&amp; insights</em></h1>
+    </section>
+
+    <section class="journal journal--page" aria-label="Articles">
+      <div class="journal__inner">
+        <div class="stories">
+        {% for post in posts %}
+        <article class="story rise">
+          <a class="story__media" href="{% url 'blog_post' post.slug %}" tabindex="-1" aria-hidden="true"><img src="{{ post.image.url }}" alt="" loading="lazy"><span>{{ forloop.counter|stringformat:"02d" }}</span></a>
+          <div class="story__body">
+            <p class="story__meta"><b>{{ post.category }}</b> {{ post.read_minutes }} min read</p>
+            <h2><a href="{% url 'blog_post' post.slug %}">{{ post.title }}</a></h2>
+            <p>{{ post.excerpt }}</p>
+            <span class="story__more" aria-hidden="true">Read article &rarr;</span>
+          </div>
+        </article>
+        {% endfor %}
+        </div>
+      </div>
+    </section>
+  
+{% endblock %}
